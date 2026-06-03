@@ -1,0 +1,72 @@
+[{
+    "b_img" : "./img/1.jpg",
+    "bnm" : "A Good girl's Murder",
+    "author": "Holly Jackson",
+    "publication": "Bright Future Publications",
+    "ISBN" : 9780547928127,
+    "price": 350
+},
+{
+  "b_img" : "./img/2.jpg",
+  "bnm" : "Summer Island",
+  "author": "Kristin Hannah",
+  "publication": "St. Martin's Press",
+  "ISBN" : 9780312363506,
+  "price": 399
+},
+{
+  "b_img" : "./img/3.jpg",
+  "bnm" : "The Hobbit",
+  "author": "J.R.R. Tolkien",
+  "publication": "George Allen & Unwin",
+  "ISBN" : 9780547928227,
+  "price": 499
+},
+{
+  "b_img" : "./img/4.jpg",
+  "bnm" : "The Water Cure",
+  "author": "Sophie Mackintosh",
+  "publication": "Hamish Hamilton",
+  "ISBN" : 9780241364612,
+  "price": 350
+},
+{
+  "b_img" : "./img/5.jpg",
+  "bnm" : "The Art of Being Alone",
+  "author": "Renuka Gavrani",
+  "publication": "Penguin India",
+  "ISBN" : 9780143459218,
+  "price": 299
+},
+{
+  "b_img" : "./img/6.jpg",
+  "bnm" : "The Girl Who Drank",
+  "author": "Kelly Barnhill",
+  "publication": "Algonquin Young Readers",
+  "ISBN" : 9781616205676,
+  "price": 450
+},
+{
+  "b_img" : "./img/7.jpg",
+  "bnm" : "The Alchemist",
+  "author": "Kelly Barnhill",
+  "publication": "Algonquin Young Readers",
+  "ISBN" : 9781616205676,
+  "price": 450
+},
+{
+  "b_img" : "./img/8.jpg",
+  "bnm" : "Twisted Love",
+  "author": "Paulo Coelho",
+  "publication": "HarperOne",
+  "ISBN" : 9780061122415,
+  "price": 299
+},
+{
+  "b_img" : "./img/10.jpg",
+  "bnm" : "Rich Dad Poor Dad",
+  "author": "Robert T. Kiyosaki",
+  "publication": "Plata Publishing",
+  "ISBN" : 9781612680194,
+  "price": 350
+}]

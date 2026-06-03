@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Book Information</title>
+    <link rel="stylesheet" href="../bootstrap.min.css">
+    <script src="../jquery-3.7.1.min.js"></script>
+    <script>
+        $(document).ready(function(){
+            $.getJSON("book.json",function(bdata){
+                $.each(bdata,function(i,bobj){
+                    var str = `
+                        <div class="col-3 card m-1" align="center" >
+                            <img src="${bobj.b_img}" alt="" style="height: 350px; width: auto;" class="p-2">
+                            <h3> ${bobj.bnm} </h3>
+                            <p> <b> Author: </b> ${bobj.author}</p>
+                            <p> <b> Publication: </b> ${bobj.publication}</p>
+                            <p> <b> ISBN no: </b> ${bobj.ISBN}</p>
+                            <p> <b> Price: ₹</b> ${bobj.price}</p>
+                            <button class="btn btn-success m-2 buy" id="${bobj.ISBN}"> Buy </button>
+                        </div>`
+                    $(".row").append(str)
+                })
+            })
+            $("#search").keyup(function(){ 
+                var s = $(this).val().toLowerCase()
+                var pat = new RegExp(s,"i")
+                $(".row").empty()
+                $.getJSON("book.json",function(bdata){
+                    $.each(bdata,function(i,bobj){
+                        if(pat.test(bobj.bnm)){
+                            var str = `
+                                <div class="col-3 card m-1 " align="center" >
+                                    <img src="${bobj.b_img}" alt="" style="height: 350px; width: auto;" class="p-2">
+                                    <h3> ${bobj.bnm} </h3>
+                                    <p> <b> Author: </b> ${bobj.author}</p>
+                                    <p> <b> Publication: </b> ${bobj.publication}</p>
+                                    <p> <b> ISBN no: </b> ${bobj.ISBN}</p>
+                                    <p> <b> Price: ₹</b> ${bobj.price}</p>
+                                    <button class="btn btn-success m-2" id="buy"> Buy </button>
+                                </div>`
+                            $(".row").append(str)
+                        }
+                    })
+                })
+            })
+                $("#table").hide()
+                $(document).on("click",".buy",function(){
+                    $(".row").slideUp(1000)
+                    $("#table").slideDown(1000)
+                    var isbn = $(this).attr("id")
+                    $.getJSON("book.json",function(bdata){
+                        $.each(bdata,function(i,bobj){
+                            if(bobj.ISBN == isbn){ 
+                                var tbl = `                            
+                                    <tr>
+                                        <td> <img src="${bobj.b_img}" style="height:100px;width:80px;"> </td>
+                                        <td>${bobj.bnm}</td>
+                                        <td>${bobj.author}</td>
+                                        <td>${bobj.publication}</td>
+                                        <td>${bobj.ISBN}</td>
+                                        <td id="price">${bobj.price}</td>
+                                        <td> <input type="number" id="qty" min="1" max="10" value="1" class="form-control w-50"> </td>
+                                        <td id="total">${bobj.price}</td>
+                                    </tr>`
+                                $("table").append(tbl)
+                            }
+                        })
+                    })            
+                })
+            
+            $(document).on("change","#qty",function(){
+                var p = parseInt($("#price").text());
+                var q = parseInt($(this).val());
+                var t = p * q;
+                $("#total").text(t);
+            })
+        })
+    </script>
+</head>
+<body style="font-family: Cambria; background-color: #e6a1e9;">
+    <div class="container-fluid">
+        <h1 class="text-light shadow text-center" style="background-color:  #76017a;"> <b>The Book Cart</b></h1>
+        <center>
+        <div class="input-group w-50 p-3">
+            <input type="search" class="form-control" placeholder="search any book here!!" id="search">
+            <button class="btn text-light" style="background-color:  #76017a;"> Search </button>            
+        </div>
+        </center>
+        <div class="row justify-content-center">
+            
+        </div>
+        <div id="table">
+            <table class="table table-bordered">
+                <tr>
+                    <th>Image</th>
+                    <th>Book Name</th>
+                    <th>Author</th>
+                    <th>Publication</th>
+                    <th>ISBN</th>
+                    <th>Price</th>
+                    <th>Qty</th>
+                    <th>Total</th>
+                </tr>
+            </table>
+        </div>        
+    </div>
+</body>
+</html>
